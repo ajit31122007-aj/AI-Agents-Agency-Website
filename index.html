@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentico — Custom AI Agents Agency for Businesses</title>
+  <meta
+    name="description"
+    content="Agentico builds, tests, and deploys reliable custom AI agents for sales, customer support, and back-office operations in 14 days."
+  />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand" aria-label="Agentico Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </span>
+        <span>Agentico</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#solutions">Agents</a></li>
+        <li><a href="#workflow">How It Works</a></li>
+        <li><a href="#roi">ROI Calculator</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#cases">Case Studies</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="openPaywallDemo" type="button">Compare Plans</button>
+        <button class="btn btn-primary btn-sm" data-open-booking type="button">Book Strategy Call</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Live Agent Telemetry Console -->
+    <section class="hero">
+      <div class="bg-grid-pattern"></div>
+      <div class="hero-spotlight"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Autonomous AI Systems for Businesses
+          </span>
+          <h1 class="hero-title">
+            Deploy Custom <span class="gradient-text">AI Agents</span> That Run Your Ops 24/7
+          </h1>
+          <p class="hero-subtitle">
+            Agentico designs, builds, and monitors production-grade AI agents tailored to your CRM, helpdesk, and finance stack—with strict guardrails and human-in-the-loop approvals.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" data-open-booking type="button">
+              Build Your Custom Agent →
+            </button>
+            <a href="#solutions" class="btn btn-secondary btn-lg">
+              Explore Agent Catalog
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-value">14 Days</div>
+              <div class="metric-label">Idea to shadow-tested agent</div>
+            </div>
+            <div>
+              <div class="metric-value">74%</div>
+              <div class="metric-label">Avg repetitive ticket deflection</div>
+            </div>
+            <div>
+              <div class="metric-value">100%</div>
+              <div class="metric-label">Client-owned code &amp; prompts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Agent Console -->
+        <div class="console-card" aria-label="Interactive AI Agent Sandbox">
+          <div class="console-topbar">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="console-status">
+              <span class="eyebrow-dot"></span>
+              <span id="consoleStatusText">Ready · 4-step trace</span>
+            </div>
+          </div>
+
+          <div class="console-tabs" role="tablist">
+            <button class="console-tab active" data-sim="lead" type="button">Lead Qualifier</button>
+            <button class="console-tab" data-sim="support" type="button">Support Triage</button>
+            <button class="console-tab" data-sim="ops" type="button">Invoice Ops</button>
+          </div>
+
+          <div class="console-body">
+            <div>
+              <div class="console-prompt-box" style="margin-bottom:14px;">
+                <div class="console-prompt-label">Incoming Event Trigger</div>
+                <div id="consolePrompt"></div>
+              </div>
+              <div class="trace-list" id="consoleTraces"></div>
+            </div>
+
+            <div class="console-footer">
+              <span class="console-hitl" id="consoleHitl"></span>
+              <button class="btn btn-primary btn-sm" id="runSimBtn" type="button">▶ Run Simulation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrations Strip -->
+    <section class="integrations-strip" aria-label="Supported Integrations">
+      <div class="container">
+        <div class="integrations-label">Native Connectors Into Your Existing Business Stack</div>
+        <div class="integrations-row">
+          <span class="integration-pill">HubSpot</span>
+          <span class="integration-pill">Salesforce</span>
+          <span class="integration-pill">Slack</span>
+          <span class="integration-pill">Zendesk</span>
+          <span class="integration-pill">Stripe</span>
+          <span class="integration-pill">NetSuite</span>
+          <span class="integration-pill">WhatsApp</span>
+          <span class="integration-pill">PostgreSQL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agent Catalog Section -->
+    <section class="section" id="solutions">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Production Blueprints</span>
+          <h2 class="section-title">Agents Built Around Real Revenue &amp; Operations</h2>
+          <p class="section-subtitle">
+            Filter by department and inspect the exact multi-step execution flow we deploy for clients.
+          </p>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter AI agents by category">
+          <button class="filter-pill active" data-category="all" type="button">All Agents</button>
+          <button class="filter-pill" data-category="sales" type="button">Sales &amp; Growth</button>
+          <button class="filter-pill" data-category="support" type="button">Support &amp; Voice</button>
+          <button class="filter-pill" data-category="finance" type="button">Data &amp; Finance</button>
+          <button class="filter-pill" data-category="ops" type="button">Back-Office Ops</button>
+        </div>
+
+        <div class="agents-grid" id="agentsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4-Step Deployment Workflow -->
+    <section class="section workflow-section" id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Delivery Lifecycle</span>
+          <h2 class="section-title">From Discovery to Guardrailed Production</h2>
+          <p class="section-subtitle">
+            Click each stage to inspect the engineering artifacts, safety checks, and sandbox benchmarks included in every engagement.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="stepper-list" id="stepperList"></div>
+          <div class="workflow-preview-card" id="workflowPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive ROI Calculator -->
+    <section class="section" id="roi">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Business Case</span>
+          <h2 class="section-title">Estimate Your Monthly Automation ROI</h2>
+          <p class="section-subtitle">
+            Model conservative savings across customer support, lead qualification, and back-office operations.
+          </p>
+        </div>
+
+        <div class="roi-card">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="roiTeam">Operations / Support Team Size</label>
+                <span class="slider-val" id="roiTeamVal">12 people</span>
+              </div>
+              <input id="roiTeam" type="range" min="2" max="100" value="12" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="roiTickets">Monthly Repetitive Tasks / Tickets</label>
+                <span class="slider-val" id="roiTicketsVal">2,500 / mo</span>
+              </div>
+              <input id="roiTickets" type="range" min="200" max="15000" step="100" value="2500" />
+            </div>
+
+            <div class="slider-group" style="margin-bottom:0;">
+              <div class="slider-label-row">
+                <label for="roiRate">Fully-Loaded Team Hourly Cost</label>
+                <span class="slider-val" id="roiRateVal">$45/hr</span>
+              </div>
+              <input id="roiRate" type="range" min="15" max="150" step="5" value="45" />
+            </div>
+          </div>
+
+          <div class="roi-output">
+            <div>
+              <div style="font-size:0.85rem;color:var(--text-secondary);font-weight:600;margin-bottom:6px;">
+                Estimated Net Monthly Labor Savings
+              </div>
+              <div class="roi-big-number" id="roiSavingsOut">$16,245/mo</div>
+            </div>
+
+            <div class="roi-submetrics">
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Hours Reclaimed</div>
+                <div style="font-size:1.25rem;font-weight:700;" id="roiHoursOut">361 hrs</div>
+              </div>
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Estimated Payback</div>
+                <div style="font-size:1.25rem;font-weight:700;" id="roiPaybackOut">14 days</div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" data-open-booking type="button" style="width:100%;">
+              Lock In Custom Audit &amp; Architecture →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Paywall Configurator -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Transparent Retainers</span>
+          <h2 class="section-title">Start With One Agent. Scale to a Full Pod.</h2>
+          <p class="section-subtitle">
+            Every plan includes full IP ownership, 200-case evaluation testing, and human-in-the-loop safety gates.
+          </p>
+        </div>
+
+        <div class="billing-toggle-wrap">
+          <div class="billing-toggle" role="group" aria-label="Billing frequency">
+            <button class="billing-btn active" data-billing="monthly" type="button">Monthly</button>
+            <button class="billing-btn" data-billing="quarterly" type="button">
+              Quarterly <span class="save-tag">Save 15%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid"></div>
+      </div>
+    </section>
+
+    <!-- Case Studies & Security Guardrails -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Proven Outcomes</span>
+          <h2 class="section-title">Built for Reliability, Not Fragile Demos</h2>
+          <p class="section-subtitle">
+            Real operational results delivered by Agentico across B2B SaaS, logistics, and fintech teams.
+          </p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <div class="case-metric">42 sec</div>
+            <h3>Inbound Lead Response for B2B SaaS</h3>
+            <p>Replaced manual CRM triage with an enrichment and routing agent connected to HubSpot and Slack.</p>
+            <div class="case-meta">FINOPS PLATFORM · +38% DEMO BOOKING RATE</div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-metric">-71%</div>
+            <h3>Tier-1 Ticket Volume in Logistics</h3>
+            <p>Deployed a shipment status &amp; customs lookup agent integrated with PostgreSQL and Zendesk.</p>
+            <div class="case-meta">FREIGHT NETWORK · 410 HRS SAVED / MO</div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-metric">$0.03</div>
+            <h3>Cost Per Verified Vendor Invoice</h3>
+            <p>Automated PDF extraction, PO variance matching, and manager approval cards in Slack.</p>
+            <div class="case-meta">MULTI-SITE RETAIL · 99.2% MATCH ACCURACY</div>
+          </article>
+        </div>
+
+        <div class="security-banner">
+          <div>
+            <span class="eyebrow" style="margin-bottom:12px;">Enterprise Guardrails</span>
+            <h3 style="font-size:1.5rem;margin-bottom:10px;">Security &amp; Compliance by Default</h3>
+            <p style="font-size:0.94rem;color:var(--text-secondary);">
+              Every Agentico deployment enforces least-privilege permissions and deterministic boundaries before touching production systems.
+            </p>
+          </div>
+          <div class="security-pills">
+            <div class="security-item">✓ Zero Model Training on Client Data</div>
+            <div class="security-item">✓ Human-in-the-Loop Slack Approvals</div>
+            <div class="security-item">✓ Automatic PII Redaction &amp; Audit Trails</div>
+            <div class="security-item">✓ Private VPC &amp; SOC2-Aligned Hosting</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">Common Questions From Founders &amp; Ops Leads</h2>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section" style="padding-top:24px;">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to Ship Your First Production AI Agent?</h2>
+          <p>
+            Book a 25-minute architecture call. We will map your highest-ROI workflow and send a live technical blueprint within 48 hours.
+          </p>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-lg" data-open-booking type="button">
+              Book Free Architecture Call
+            </button>
+            <button class="btn btn-secondary btn-lg" id="footerPaywallBtn" onclick="document.getElementById('openPaywallDemo').click()" type="button">
+              Configure Retainer Plan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="brand" style="margin-bottom:14px;">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span>Agentico</span>
+          </a>
+          <p style="font-size:0.88rem;color:var(--text-secondary);max-width:300px;">
+            Custom AI agent engineering studio helping modern businesses automate sales, support, and operations safely.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul class="footer-links">
+            <li><a href="#solutions">SDR &amp; Lead Agents</a></li>
+            <li><a href="#solutions">Support Triage</a></li>
+            <li><a href="#solutions">Invoice &amp; Finance Ops</a></li>
+            <li><a href="#solutions">Voice Dispatchers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#workflow">Delivery Process</a></li>
+            <li><a href="#roi">ROI Calculator</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Weekly Agent Playbooks</h4>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">
+            Teardowns of real production agent architectures once a week.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input class="input-field" id="newsletterEmail" type="email" placeholder="you@company.com" required />
+            <button class="btn btn-primary btn-sm" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Agentico AI Agency. All rights reserved.</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;color:var(--accent-secondary);">
+          <span class="eyebrow-dot"></span>
+          All Agent Systems Operational
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Paywall / Plan Upgrade Modal -->
+  <div class="modal-backdrop" id="paywallModal" role="dialog" aria-modal="true" aria-labelledby="paywallPlanTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:0.75rem;color:var(--accent-primary);font-weight:700;text-transform:uppercase;">
+            Agentico Plan Checkout
+          </div>
+          <h3 id="paywallPlanTitle" style="font-size:1.25rem;">Configure Growth Pod</h3>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-close-modal type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="padding:16px;border-radius:var(--radius-md);background:var(--bg-surface);border:1px solid var(--border-accent);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:0.82rem;color:var(--text-secondary);" id="paywallBillingLabel">Monthly rolling retainer</div>
+            <div style="font-size:0.88rem;font-weight:600;margin-top:2px;">Includes 14-day build guarantee &amp; full code ownership</div>
+          </div>
+          <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;" id="paywallSummaryPrice">$5,900/mo</div>
+        </div>
+
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:10px;">Optional Enterprise Add-ons</div>
+        <label class="addon-row">
+          <div>
+            <div style="font-weight:600;font-size:0.92rem;">24/7 Voice AI Channel (Twilio + Low-Latency TTS)</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">+$900/mo · Inbound &amp; outbound phone qualification</div>
+          </div>
+          <input type="checkbox" id="addonVoice" />
+        </label>
+
+        <label class="addon-row">
+          <div>
+            <div style="font-weight:600;font-size:0.92rem;">Dedicated Private VPC &amp; Custom Audit Logs</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">+$1,200/mo · Single-tenant AWS/GCP deployment</div>
+          </div>
+          <input type="checkbox" id="addonVpc" />
+        </label>
+
+        <form id="paywallForm" style="margin-top:20px;">
+          <div class="form-field">
+            <label for="paywallEmail">Work Email for Onboarding Link &amp; Statement of Work</label>
+            <input class="input-field" id="paywallEmail" type="email" placeholder="founder@company.com" required />
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">
+            Unlock Plan &amp; Receive Onboarding Link →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent Flow Inspector Modal -->
+  <div class="modal-backdrop" id="flowModal" role="dialog" aria-modal="true" aria-labelledby="flowModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="flowModalTitle" style="font-size:1.25rem;">Agent Execution Blueprint</h3>
+        <button class="btn btn-ghost btn-sm" data-close-modal type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="flowModalDesc" style="color:var(--text-secondary);font-size:0.94rem;margin-bottom:18px;"></p>
+        <div id="flowModalSteps"></div>
+        <button class="btn btn-primary" id="flowModalCta" type="button" style="width:100%;margin-top:14px;">
+          Deploy This Agent for Your Business →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-Step Strategy Call Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="bookingStepBadge" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-primary);font-weight:700;">Step 1 of 3</span>
+          <h3 id="bookingModalTitle" style="font-size:1.25rem;">Book Your AI Architecture Call</h3>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-close-modal type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="booking-pane" data-step="1">
+          <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:14px;">
+            1. Which workflow do you want to automate first?
+          </p>
+          <div class="choice-grid" style="margin-bottom:20px;">
+            <button class="choice-btn goal-choice" data-goal="Sales & Lead Qualification" type="button">Sales &amp; Lead Qualification</button>
+            <button class="choice-btn goal-choice" data-goal="Customer Support Triage" type="button">Customer Support Triage</button>
+            <button class="choice-btn goal-choice" data-goal="Finance & Invoice Ops" type="button">Finance &amp; Invoice Ops</button>
+            <button class="choice-btn goal-choice" data-goal="Enterprise VPC & Custom Pod" type="button">Enterprise Custom Pod</button>
+          </div>
+          <button class="btn btn-primary" id="bookingNext1" type="button" style="width:100%;">Continue →</button>
+        </div>
+
+        <div class="booking-pane" data-step="2" style="display:none;">
+          <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:14px;">
+            2. Pick a preferred 25-minute slot with a Lead Solutions Engineer:
+          </p>
+          <div class="choice-grid" style="margin-bottom:20px;">
+            <button class="choice-btn slot-choice" data-slot="Thu · 11:00 AM" type="button">Thu · 11:00 AM</button>
+            <button class="choice-btn slot-choice" data-slot="Thu · 3:30 PM" type="button">Thu · 3:30 PM</button>
+            <button class="choice-btn slot-choice" data-slot="Fri · 10:00 AM" type="button">Fri · 10:00 AM</button>
+            <button class="choice-btn slot-choice" data-slot="Mon · 2:00 PM" type="button">Mon · 2:00 PM</button>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-secondary" id="bookingBack2" type="button">← Back</button>
+            <button class="btn btn-primary" id="bookingNext2" type="button" style="flex:1;">Continue →</button>
+          </div>
+        </div>
+
+        <div class="booking-pane" data-step="3" style="display:none;">
+          <form id="bookingForm">
+            <div class="form-field">
+              <label for="leadName">Your Name</label>
+              <input class="input-field" id="leadName" type="text" placeholder="Alex Rivera" required />
+            </div>
+            <div class="form-field">
+              <label for="leadEmail">Work Email</label>
+              <input class="input-field" id="leadEmail" type="email" placeholder="alex@company.com" required />
+            </div>
+            <div class="form-field">
+              <label for="leadStack">Current Tools (CRM, Helpdesk, Slack)</label>
+              <input class="input-field" id="leadStack" type="text" placeholder="HubSpot, Zendesk, Slack" />
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-secondary" id="bookingBack3" type="button">← Back</button>
+              <button class="btn btn-primary" type="submit" style="flex:1;">Confirm Strategy Call ✓</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
